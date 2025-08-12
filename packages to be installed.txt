@@ -1,0 +1,5 @@
+pip install pdfminer
+pip insall pandas
+pip install scikit-learn
+pip install tkinter
+pip install Pillow

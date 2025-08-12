@@ -1,0 +1,30 @@
++----------------+        +-----------------+        +-----------------+
+|      Job       |        | CountVectorizer |        |   MultinomialNB |
++----------------+        +-----------------+        +-----------------+
+| - title        |        | - stop_words    |        | - alpha         |
+| - requirements |        | - tokenizer     |        | - fit()         |
+|                |        | - max_df        |        | - predict_proba() |
+|                |        | - min_df        |        |                 |
++----------------+        | - fit_transform() |        |                 |
+                          +-----------------+        +-----------------+
+                                  ^                        ^
+                                  |                        |
+                                  |                        |
++-----------------+        +----------------+        +-------------------+
+|    JobData      |        |  ExtractText   |        |    JobRecommend    |
++-----------------+        +----------------+        +-------------------+
+| - jobs          |        |                |        | - vectorizer      |
+| - requirements  |        | - extract_text |        | - classifier      |
+| - read_csv()    |        |                |        | - get_recommendations() |
++-----------------+        |                |        | - show_gui()      |
+                           |                |        |                   |
+                           |                |        |                   |
+                     +----------+      +----------+               +-----------------+
+                     |   Resume |      |   Tkinter |               |       GUI       |
+                     +----------+      +----------+               +-----------------+
+                     | - text   |      | - Button |               | - root          |
+                     |          |      | - Label  |               | - browse_button |
+                     |          |      | - PhotoImage |            | - job_label     |
+                     |          |      | - askopenfilename() |     | - display_jobs()|
+                     +----------+      +----------------------+     | - run()         |
+                                                                      +-----------------+

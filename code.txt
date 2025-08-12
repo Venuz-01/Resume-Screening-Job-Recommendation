@@ -1,0 +1,72 @@
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from io import StringIO
+from pdfminer.high_level import extract_text
+import pdfminer
+import io
+import tkinter as tk
+from tkinter import filedialog
+from PIL import ImageTk, Image
+
+# Load job data into a Pandas DataFrame
+job_data = pd.read_csv("jobs3.csv")
+
+# Load PDF resume and extract text
+# Function to load a PDF file and extract the text
+def load_pdf():
+    # Prompt the user to select a file
+    file_path = filedialog.askopenfilename(filetypes=[("PDF Files", "*.pdf")])
+    # Open the PDF file and extract the text
+    with open(file_path, 'rb') as resume_file:
+        resume_text = extract_text(resume_file)
+    # Convert the text to a DataFrame and analyze the skills
+    resume_df = pd.DataFrame({'text': [resume_text]})
+    # Create a bag of words representation of the resume skills
+    resume_matrix = vectorizer.transform([resume_text])
+    # Predict which job the resume is best suited for
+    probabilities = classifier.predict_proba(resume_matrix)
+    # Get the top 3 recommended jobs
+    n = 3
+    top_n_predictions = sorted(zip(classifier.classes_, probabilities[0]), key=lambda x: x[1], reverse=True)[:n]
+    # Display the recommended jobs with an attractive background color
+    for i, prediction in enumerate(top_n_predictions):
+        job_label = tk.Label(root, text=prediction[0], font=("Arial", 14), fg="#fff", bg="#3c8dbc", padx=10, pady=2)
+        job_label.pack(fill="x")
+
+# Create a bag of words representation of the job requirements
+vectorizer = CountVectorizer()
+job_matrix = vectorizer.fit_transform(job_data["Requirements"])
+
+# Train a Naive Bayes classifier on the job requirements
+classifier = MultinomialNB()
+classifier.fit(job_matrix, job_data["Job"])
+
+# Create a Tkinter window
+root = tk.Tk()
+root.geometry("400x400")
+root.title("Job Recommendation System")
+
+# Create a label to display the recommended jobs
+recommendations_label = tk.Label(root, text="  Job Recommendation system", font=("Arial", 50), bg="#f2f2f2")
+recommendations_label.pack(pady=10)
+# Comment
+txt_label = tk.Label(root, text="  We provide you Job Recommendations based on your Resume", font=("Arial", 30), bg="black",fg="white")
+txt_label.pack(padx=200,pady=8)
+# Create a "Browse Resume" button
+browse_button = tk.Button(root, text="Browse Resume", height=2,width=30,font=("Arial", 12), bg="#3c8dbc", fg="#fff", command=load_pdf)
+browse_button.pack(pady=210)
+# Create a photoimage object of the image in the path
+image1 = Image.open("magnify.png").resize((400,300))
+test = ImageTk.PhotoImage(image1)
+
+label1 = tk.Label(image=test)
+label1.image = test
+
+# Position image
+label1.place(x=40,y=180)
+txt1_label = tk.Label(root, text="Job Recommendations :  ", font=("Arial", 20), bg="black",fg="white")
+txt1_label.pack(padx=200,pady=3)
+root.configure(bg='skyblue')
+# Start the Tkinter event loop
+root.mainloop()
